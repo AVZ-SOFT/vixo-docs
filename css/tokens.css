@@ -1,0 +1,78 @@
+/* ============================================================================
+ * VIXO Docs — Design Tokens (Dark & Light Themes)
+ * ============================================================================ */
+
+:root {
+  --bg-canvas: #060913;
+  --bg-elevated: #0d1324;
+  --bg-card: #11192e;
+  --bg-card-hover: #17223d;
+  --bg-code: #080d1a;
+  --bg-nav: rgba(9, 14, 28, 0.78);
+
+  --border-subtle: rgba(148, 163, 184, 0.13);
+  --border-default: rgba(148, 163, 184, 0.24);
+  --border-glow: rgba(0, 240, 255, 0.45);
+
+  --cyan: #00f0ff;
+  --cyan-soft: rgba(0, 240, 255, 0.12);
+  --lime: #b8ff3b;
+  --lime-soft: rgba(184, 255, 59, 0.12);
+  --violet: #a78bfa;
+  --violet-soft: rgba(167, 139, 250, 0.14);
+  --amber: #ffb020;
+  --amber-soft: rgba(255, 176, 32, 0.14);
+  --rose: #ff4778;
+  --rose-soft: rgba(255, 71, 120, 0.14);
+  --gold: #ffd54f;
+
+  --text-main: #f8fafc;
+  --text-body: #94a3b8;
+  --text-muted: #64748b;
+  --text-inverse: #041019;
+
+  --font-display: "Space Grotesk", "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 12px 36px rgba(0, 0, 0, 0.35);
+  --shadow-glow: 0 0 36px rgba(0, 240, 255, 0.16);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="light"] {
+  --bg-canvas: #f4f7fb;
+  --bg-elevated: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f1f5f9;
+  --bg-code: #0f172a;
+  --bg-nav: rgba(255, 255, 255, 0.84);
+
+  --border-subtle: rgba(15, 23, 42, 0.08);
+  --border-default: rgba(15, 23, 42, 0.14);
+  --border-glow: rgba(2, 132, 199, 0.45);
+
+  --cyan: #0284c7;
+  --cyan-soft: rgba(2, 132, 199, 0.1);
+  --lime: #15803d;
+  --lime-soft: rgba(21, 128, 61, 0.1);
+  --violet: #7c3aed;
+  --violet-soft: rgba(124, 58, 237, 0.1);
+  --amber: #d97706;
+  --amber-soft: rgba(217, 119, 6, 0.12);
+  --rose: #e11d48;
+  --rose-soft: rgba(225, 29, 72, 0.1);
+
+  --text-main: #0f172a;
+  --text-body: #475569;
+  --text-muted: #64748b;
+  --text-inverse: #ffffff;
+
+  --shadow-card: 0 8px 28px rgba(15, 23, 42, 0.06);
+  --shadow-glow: 0 0 24px rgba(2, 132, 199, 0.14);
+}
