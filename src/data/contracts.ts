@@ -1,6 +1,6 @@
-window.VIXO_DB = window.VIXO_DB || { features: [] };
+import type { ContractOp } from "./types";
 
-window.VIXO_DB.contracts = [
+export const CONTRACTS_DATA: ContractOp[] = [
   {
     id: "OP-1", boundary: "A", method: "POST", path: "/api/v1/pairing/sessions",
     summary: "Crear sesión efímera de emparejamiento (emite PIN 6 dígitos + QR + tvAuthToken)",

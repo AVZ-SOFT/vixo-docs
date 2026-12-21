@@ -1,6 +1,6 @@
-window.VIXO_DB = window.VIXO_DB || { features: [] };
+import type { ArchNodeInfo, RepoInfo } from "./types";
 
-window.VIXO_DB.architecture = {
+export const ARCHITECTURE_DATA = {
   nodes: {
     mobile: {
       id: "mobile",
@@ -8,10 +8,10 @@ window.VIXO_DB.architecture = {
       badge: "iOS 16+ (MVP 1) · Android listo",
       summary: "Sensor de visión corporal y servidor WebSocket LAN embebido. Nunca renderiza la partida en la pantalla pequeña.",
       points: [
-        "Plugin SwiftPM puro `vixo_pose_sensor`: AVFoundation + Apple Vision en Neural Engine a 30 FPS (13.7–16.2 ms).",
-        "`DirectConsoleServer` en `dart:io`: `TCP_NODELAY`, compresión WS off, token 256-bit en tiempo constante, máximo 1 TV.",
-        "`GestureClassifier` determinista: calibración 1.5 s, 3 carriles con histéresis, trote, salto, agachado, pausa automática > 2 s.",
-        "UI Flutter iPhone 15/13+ con selector cámara trasera/frontal y modo pantalla oscura OLED (`isIdleTimerDisabled`)."
+        "Plugin SwiftPM puro vixo_pose_sensor: AVFoundation + Apple Vision en Neural Engine a 30 FPS (13.7–16.2 ms).",
+        "DirectConsoleServer en dart:io: TCP_NODELAY, compresión WS off, token 256-bit en tiempo constante, máximo 1 TV.",
+        "GestureClassifier determinista: calibración 1.5 s, 3 carriles con histéresis, trote, salto, agachado, pausa automática > 2 s.",
+        "UI Flutter iPhone 15/13+ con selector cámara trasera/frontal y modo pantalla oscura OLED (isIdleTimerDisabled)."
       ]
     },
     signaling: {
@@ -20,9 +20,9 @@ window.VIXO_DB.architecture = {
       badge: "Node.js / TS · 100 % RAM",
       summary: "Exclusivo para emitir/reclamar PINs de 6 dígitos e intercambiar el endpoint LAN del teléfono. Cero participación durante el juego.",
       points: [
-        "`PairingStore` O(1) (`byPairingId`, `byPin`), acotado a <= 1000 sesiones con TTL de 300 s.",
-        "Anti-SSRF estricto: solo `ws://` + IPv4 privada RFC1918 + puerto 1024..65535 + ruta `/v1/console`.",
-        "Rate limiting por IP (20/min OP-1, 10/min OP-3), `X-Correlation-Id` y logging con `<REDACTED:...>`.",
+        "PairingStore O(1) (byPairingId, byPin), acotado a <= 1000 sesiones con TTL de 300 s.",
+        "Anti-SSRF estricto: solo ws:// + IPv4 privada RFC1918 + puerto 1024..65535 + ruta /v1/console.",
+        "Rate limiting por IP (20/min OP-1, 10/min OP-3), X-Correlation-Id y logging con <REDACTED:...>.",
         "Invalidación atómica de un solo uso y cierre inmediato del WebSocket TV al completar el emparejamiento."
       ]
     },
@@ -33,8 +33,8 @@ window.VIXO_DB.architecture = {
       summary: "Única pantalla de visualización del jugador. Obtiene el endpoint LAN, cierra el backend y se conecta directo al iPhone.",
       points: [
         "HUD de alto contraste legible a >= 2.5 m en 1080p.",
-        "`PairingClient` efímero cerrado inmediatamente tras `PAIRING_COMPLETED`.",
-        "`DirectConsoleTransport` WebSocket directo con heartbeat 1 s y detección de corte <= 3 s.",
+        "PairingClient efímero cerrado inmediatamente tras PAIRING_COMPLETED.",
+        "DirectConsoleTransport WebSocket directo con heartbeat 1 s y detección de corte <= 3 s.",
         "Audio opcional no bloqueante compatible con autoplay de Samsung Internet."
       ]
     },
@@ -44,10 +44,10 @@ window.VIXO_DB.architecture = {
       badge: "TypeScript · Contrato OP-9",
       summary: "Contrato público para que desarrolladores internos y terceros creen minijuegos de movimiento una sola vez.",
       points: [
-        "API `VixoGameClient`: `onPoseFrame`, `onGesture`, `onSessionState`, `onControlCommand`, `emitGameEvent`, `getStats`.",
-        "Guardia de secuencia (`AC-9`): descarta frames con `seq <= lastAcceptedSeq`.",
-        "Deduplicación LRU (256 entradas) de `commandId`.",
-        "Aislamiento total verificado por test (`external-consumer.test.ts`)."
+        "API VixoGameClient: onPoseFrame, onGesture, onSessionState, onControlCommand, emitGameEvent, getStats.",
+        "Guardia de secuencia (AC-9): descarta frames con seq <= lastAcceptedSeq.",
+        "Deduplicación LRU (256 entradas) de commandId.",
+        "Aislamiento total verificado por test (external-consumer.test.ts)."
       ]
     },
     runner: {
@@ -56,12 +56,12 @@ window.VIXO_DB.architecture = {
       badge: "Canvas 2D 1080p · Dogfooding",
       summary: "Endless runner de 3 carriles inspirado en Subway Surfers Run construido exclusivamente sobre @vixo/sdk.",
       points: [
-        "Motor puro (`engine.ts`) separado del renderizador Canvas 2D (`renderer.ts`).",
+        "Motor puro (engine.ts) separado del renderizador Canvas 2D (renderer.ts).",
         "Trote, 3 carriles (-1, 0, +1), salto, agachado, monedas, vidas, invulnerabilidad y reinicio directo.",
-        "Test automático `isolation.test.ts` garantiza cero imports desde `apps/receiver`."
+        "Test automático isolation.test.ts garantiza cero imports desde apps/receiver."
       ]
     }
-  },
+  } as Record<ArchNodeInfo["id"], ArchNodeInfo>,
 
   repos: {
     mobile: {
@@ -134,7 +134,7 @@ npm run dev --workspace=apps/receiver -- --host 0.0.0.0 --port 5173`
 npm test && npm run typecheck && npm run build
 PORT=3000 npm start`
     }
-  },
+  } as Record<"mobile" | "tv" | "signaling", RepoInfo>,
 
   nfrs: [
     { id: "NFR-1", name: "Latencia LAN & Cero Backend", target: "p95 <= 40 ms · 0 req backend", observed: "6 ms RTT real (iPhone 15 ↔ TV)" },
@@ -146,9 +146,9 @@ PORT=3000 npm start`
   ],
 
   securityControls: [
-    { title: "Anti-SSRF Estricto (OP-3)", desc: "Solo acepta `ws://` sobre IPv4 privada RFC1918 (`10/8`, `172.16/12`, `192.168/16`), puerto `1024..65535` y ruta `/v1/console`." },
-    { title: "Tokens 256-bit Tiempo Constante", desc: "`tvAuthToken` (OP-2) y `sessionToken` de un solo uso (OP-5) comparados en tiempo constante contra timing attacks." },
-    { title: "Exclusividad de Sesión", desc: "Máximo 1 Smart TV conectada por consola (`409 ERR_SESSION_OCCUPIED`) y límite de payload WS `8 KB` (`413`)." },
-    { title: "Rate Limiting Anti-Bruteforce", desc: "Máximo 20 sesiones/min (OP-1) y 10 claims/min (OP-3) por IP en `vixo-signaling` (`429`)." }
+    { title: "Anti-SSRF Estricto (OP-3)", desc: "Solo acepta ws:// sobre IPv4 privada RFC1918 (10/8, 172.16/12, 192.168/16), puerto 1024..65535 y ruta /v1/console." },
+    { title: "Tokens 256-bit Tiempo Constante", desc: "tvAuthToken (OP-2) y sessionToken de un solo uso (OP-5) comparados en tiempo constante contra timing attacks." },
+    { title: "Exclusividad de Sesión", desc: "Máximo 1 Smart TV conectada por consola (409 ERR_SESSION_OCCUPIED) y límite de payload WS 8 KB (413)." },
+    { title: "Rate Limiting Anti-Bruteforce", desc: "Máximo 20 sesiones/min (OP-1) y 10 claims/min (OP-3) por IP en vixo-signaling (429)." }
   ]
 };

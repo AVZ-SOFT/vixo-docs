@@ -1,6 +1,11 @@
-window.VIXO_DB = window.VIXO_DB || { features: [] };
+import type { Tone } from "./types";
 
-window.VIXO_DB.roadmap = [
+export const ROADMAP_DATA: {
+  stage: string;
+  badge: string;
+  tone: Tone;
+  items: { title: string; desc: string }[];
+}[] = [
   {
     stage: "Inmediato — Cierre MVP 1 (VIXO-001)",
     badge: "En curso",

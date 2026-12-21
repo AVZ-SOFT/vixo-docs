@@ -1,10 +1,6 @@
-/**
- * Ficha de Desarrollo — VIXO-001 (MVP 1 Plataforma Base)
- * Cada nuevo ticket/feature sigue esta misma estructura en data/features/VIXO-XXX.js
- */
-window.VIXO_DB = window.VIXO_DB || { features: [] };
+import type { FeatureDoc } from "../types";
 
-window.VIXO_DB.features.push({
+export const VIXO_001: FeatureDoc = {
   id: "VIXO-001",
   title: "MVP 1 — Plataforma VIXO (iPhone 15 Flutter + Apple Vision ↔ Smart TV Samsung Tizen + @vixo/sdk + Runner)",
   status: "En progreso (Fase 5 · 82%)",
@@ -59,4 +55,4 @@ window.VIXO_DB.features.push({
     { date: "2026-11-23", id: "L2", title: "Gate G1 + Prediseño UX/UI interactivo aprobados", desc: "Invariante de cero tráfico al backend durante el juego y prototipo dual iPhone/TV." },
     { date: "2026-11-23", id: "L1", title: "Reinicio arquitectónico VIXO (ADR-001)", desc: "Arquitectura desacoplada Flutter + FXTool/xtool + Samsung Tizen + @vixo/sdk." }
   ]
-});
+};

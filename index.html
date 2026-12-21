@@ -1,79 +1,19 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es" data-theme="dark">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VIXO Docs — Portal Vivo de Ingeniería y Producto</title>
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/tokens.css" />
-  <link rel="stylesheet" href="css/layout.css" />
-  <link rel="stylesheet" href="css/components.css" />
-</head>
-<body>
-  <!-- Floating Glass Top Navigation (Non-Confluence Editorial Layout) -->
-  <div class="nav-wrap">
-    <header class="floating-nav">
-      <button class="brand-btn" id="brandHome" type="button">
-        <div class="brand-mark">VX</div>
-        <div>
-          <div class="brand-name">VIXO Platform</div>
-          <div class="brand-meta">AVZ-SOFT · Living Docs</div>
-        </div>
-      </button>
-
-      <nav class="nav-pills" id="navPills" aria-label="Navegación principal"></nav>
-
-      <div class="nav-actions">
-        <button class="pill-action" id="searchBtn" type="button">
-          🔍 <span>Buscar</span> <span class="kbd">Ctrl K</span>
-        </button>
-        <button class="pill-action" id="themeBtn" type="button" title="Cambiar tema">
-          ☀️
-        </button>
-      </div>
-    </header>
-  </div>
-
-  <!-- Main Stage -->
-  <main class="stage" id="appStage"></main>
-
-  <!-- Footer -->
-  <footer class="site-footer">
-    <div>
-      <strong style="color:var(--text-main);">VIXO Platform · AVZ-SOFT</strong> — Repositorio de documentación viva (`AVZ-SOFT/vixo-docs`)
-    </div>
-    <div id="footerMeta">Actualizado: 2026-12-21 · MVP 1</div>
-  </footer>
-
-  <!-- Command Palette (Ctrl+K) -->
-  <div class="modal-bg" id="cmdModal" role="dialog" aria-modal="true" aria-label="Buscador global">
-    <div class="cmd-modal">
-      <div class="cmd-input-row">
-        <span>🔍</span>
-        <input id="cmdInput" class="cmd-input" type="text" placeholder="Buscar features, OP-1..9, Apple Vision, T10, WebRTC, ADRs..." autocomplete="off" />
-        <span class="kbd">ESC</span>
-      </div>
-      <div class="cmd-results" id="cmdResults"></div>
-    </div>
-  </div>
-
-  <!-- Modular Data Store (Agrega aquí cada nueva feature: data/features/VIXO-XXX.js) -->
-  <script src="data/platform.js"></script>
-  <script src="data/architecture.js"></script>
-  <script src="data/contracts.js"></script>
-  <script src="data/roadmap.js"></script>
-  <script src="data/features/VIXO-001.js"></script>
-
-  <!-- Modular View Renderers -->
-  <script src="js/render-home.js"></script>
-  <script src="js/render-architecture.js"></script>
-  <script src="js/render-functional.js"></script>
-  <script src="js/render-contracts.js"></script>
-  <script src="js/render-features.js"></script>
-  <script src="js/render-roadmap.js"></script>
-  <script src="js/app.js"></script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VIXO Docs — Portal Vivo de Ingeniería y Producto</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>

@@ -1,6 +1,6 @@
-window.VIXO_DB = window.VIXO_DB || { features: [] };
+import type { AdrItem, InvariantItem, KpiItem } from "./types";
 
-window.VIXO_DB.platform = {
+export const PLATFORM_DATA = {
   name: "VIXO Platform",
   org: "AVZ-SOFT",
   version: "MVP 1 (v1.0.0-rc)",
@@ -17,7 +17,7 @@ window.VIXO_DB.platform = {
     { label: "Tráfico Backend en Juego", value: "0 KB/s", sub: "Invariante absoluto: 100 % directo LAN", tone: "lime" },
     { label: "Tests en Verde", value: "41 / 41", sub: "mobile (22) · tv (12) · signaling (7)", tone: "violet" },
     { label: "Bundle Smart TV", value: "7.04 kB", sub: "Gzip optimizado para Samsung Tizen", tone: "cyan" }
-  ],
+  ] as KpiItem[],
 
   invariants: [
     {
@@ -44,7 +44,7 @@ window.VIXO_DB.platform = {
       title: "Dogfooding obligatorio de @vixo/sdk",
       desc: "VIXO Runner no puede importar nada de apps/receiver. Todo juego oficial o de terceros consume exclusivamente VixoGameClient de @vixo/sdk."
     }
-  ],
+  ] as InvariantItem[],
 
   adrs: [
     {
@@ -64,7 +64,7 @@ window.VIXO_DB.platform = {
       mitigations:
         "Topología Apple Vision (19 pts) vs MediaPipe (33 pts) unificada en 13 articulaciones canónicas; mixed-content de Tizen mitigado sirviendo por http:// en LAN en MVP 1 y migrando a WebRTC DataChannel en v2."
     }
-  ],
+  ] as AdrItem[],
 
   team: [
     { role: "Product Owner", alias: "@product-owner", lane: "Producto", repos: "Todos", gates: "G1, G4" },
